@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import base64
@@ -31,6 +30,25 @@ st.markdown(f"""
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
+}}
+
+/* ALTERAÇÃO: Fonte preta nas informações da página */
+.stApp,
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp p,
+.stApp span,
+.stApp label {{
+    color: #000000 !important;
+}}
+
+/* Fonte preta nos indicadores */
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] *,
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] * {{
+    color: #000000 !important;
 }}
 
 [data-testid="stMetric"] {{
@@ -103,6 +121,12 @@ def load_data(table):
     return df
 
 
+def incident_type(valor):
+    if valor == 'Sem Incidente':
+        return f"🟢 {valor}"
+    return f"🔴 {valor}"
+
+
 loads = load_data(table='loads')
 fuel_purchases = load_data(table='fuel_purchases')
 safety_incidents = load_data(table='safety_incidents')
@@ -127,6 +151,7 @@ st.markdown("""
 .titulo-dashboard h1 {
     font-size: 40px;
     margin: 0;
+    color: #000000 !important;
 }
 
 .caminhao-animado {
@@ -184,9 +209,7 @@ maintenance_grouped = (maintenance_records[['truck_id', 'total_cost']]
                        .sum()
                        )
 
-# nome_motorista, total_cost - loads, total_cost -manutenção, cidade origem destino - route, tipo de incidente
-
-tab1 = pd.merge(trips, loads, how='left',on='load_id')
+tab1 = pd.merge(trips, loads, how='left', on='load_id')
 tab2 = pd.merge(tab1, drivers, how='left', on='driver_id')
 tab3 = pd.merge(tab2, trucks, how='left', on='truck_id')
 tab4 = pd.merge(tab3, maintenance_grouped, how='left', on='truck_id')
@@ -195,13 +218,13 @@ tab6 = pd.merge(tab5, safety_incidents, how='left', on='trip_id')
 
 tab6['nome'] = tab6['first_name'] + ' ' + tab6['last_name']
 
-columns = ['trip_id', 'nome', 'total_cost', 'actual_distance_miles', 'origin_city', 'destination_city', 'incident_type']
+columns = ['nome', 'total_cost', 'actual_distance_miles', 'origin_city', 'destination_city', 'incident_type']
 
 tab6['incident_type'] = tab6['incident_type'].fillna('Sem Incidente')
 
+tab6["incident_type"] = tab6["incident_type"].apply(incident_type)
 
 nome_columns = {
-    'trip_id' : 'ID',
     'nome' : 'Nome',
     'total_cost' : 'Custo Total',
     'actual_distance_miles' : 'Distância (Milhas)',

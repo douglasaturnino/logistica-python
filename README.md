@@ -1,5 +1,6 @@
 # 🚚 Logistics Dashboard | Transportation & Logistics Analytics
 
+
 Dashboard interativo de **Business Intelligence para análise de operações de transporte e logística**, desenvolvido com Python, Streamlit, Plotly e SQLAlchemy, integrado a um banco de dados PostgreSQL hospedado no Supabase.
 
 O projeto tem como objetivo transformar dados operacionais em informações estratégicas, permitindo acompanhar indicadores de desempenho (KPIs), analisar custos operacionais, monitorar incidentes e identificar oportunidades de melhoria na gestão de frotas e motoristas.
@@ -9,6 +10,8 @@ O projeto tem como objetivo transformar dados operacionais em informações estr
 ## 📊 Dashboard
 
 O dashboard oferece uma visão gerencial das operações logísticas, reunindo indicadores e visualizações interativas para facilitar a análise de desempenho e apoiar a tomada de decisões.
+
+O Dashboard pode ser acessa pelo link do [streamlit](https://dso-logistica.streamlit.app)
 
 <!-- Adicione aqui uma imagem do dashboard -->
 <!-- ![Logistics Dashboard](images/dashboard.png) -->
